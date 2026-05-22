@@ -11,17 +11,17 @@ df.info()
 print(df.isnull().sum())
 
 #Feature selection
-X = df.drop(['YearsExperience'],axis=1)
+X = df[['YearsExperience']]
 y = df['Salary']
 
 #Train/Test Split
-X_train,X_test,y_train_,y_test = train_test_split(X,y,test_size=0.2,random_state=42)
+X_train,X_test,y_train,y_test = train_test_split(X,y,test_size=0.2,random_state=42)
 
 #Model create
 
 LRmodel = LinearRegression(positive=True)
  
-LRmodel.fit(X_train,y_train_)
+LRmodel.fit(X_train,y_train)
 
 LR_pred = LRmodel.predict(X_test) 
 
@@ -29,7 +29,7 @@ LR_pred = LRmodel.predict(X_test)
 
 mae = mean_absolute_error(y_test,LR_pred)
 r2 = r2_score(y_test,LR_pred)
-rmse = r2_score(y_test,LR_pred)
+rmse = root_mean_squared_error(y_test,LR_pred)
 
 print(f"MAE: ${mae:.2f}")
 print(f"RMSE: ${rmse:.2f}")
